@@ -17,7 +17,6 @@ jobs:
         run: |
           unzip -o "*.zip" && mv AI_Android_Project/* .
           sed -i 's/compileSdk = 37/compileSdk = 35/g' app/build.gradle.kts
-          sed -i 's/kotlinOptions {/kotlinOptions { freeCompilerArgs += listOf("-Xskip-metadata-version-check"); /g' app/build.gradle.kts
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -31,11 +30,10 @@ jobs:
           gradle-version: '8.11.1'
 
       - name: Build Debug APK
-        run: gradle assembleDebug -x checkDebugAarMetadata
+        run: gradle assembleDebug -x checkDebugAarMetadata -Pkotlin.compiler.arguments=-Xskip-metadata-version-check
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: AI-Android-App-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-concurrency:
